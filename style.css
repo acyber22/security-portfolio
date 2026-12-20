@@ -1,15 +1,14 @@
 * {
-    margin:0;
-    padding:0;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
     text-decoration: none;
     outline: none;
 }
 
-
 body {
-    font-family:Arial, Helvetica, sans-serif;
-    height: 2000px;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 2000px;
 }
 
 h1, h2, h3, .michroma-regular {
@@ -24,39 +23,39 @@ html {
     scroll-padding: 100px;
 }
 
-
 header {
     position: fixed;
     top: 30px;
     right: 160px;
     font-family: "Michroma", sans-serif;
+    z-index: 100;
 }
 
-ul {
+header ul {
     list-style-type: none;
     margin: 30px;
     padding: 15px;
     font-size: 13px;
     overflow: hidden;
-
 }
 
-ul li {
+header ul li {
     float: left;
     margin-right: 12px;
 }
 
-ul li a {
-    display:block;
+header ul li a {
+    display: block;
     text-align: center;
-    background-color: rgba(34, 60, 207, 0.4);
+    background-color: rgba(63, 178, 255,0.3);
     color: white;
     padding: 10px 15px;
     border-radius: 1.5rem;
+    transition: background-color 0.2s ease;
 }
 
-ul li a:hover {
-    background-color: rgb(0, 0, 0)
+header ul li a:hover {
+    background-color: rgb(0, 0, 0);
 }
 
 .mouse-circle,
@@ -66,7 +65,6 @@ ul li a:hover {
     z-index: 300;
     transform: translate(-50%, -50%);
     pointer-events: none;
-    
 }
 
 .mouse-circle {
@@ -75,6 +73,7 @@ ul li a:hover {
     border: 0.1rem solid #d8ec22;
     animation: mouseCircleAnimation 2s infinite ease-in-out;
 }
+
 .mouse-dot {
     width: 0.4rem;
     height: 0.4rem;
@@ -86,9 +85,9 @@ ul li a:hover {
         transform: translate(-50%, -50%) scale(1);
     }
     35% {
-        transform:translate(-50%, -50%) scale(1.5);
+        transform: translate(-50%, -50%) scale(1.5);
     }
-    100%{
+    100% {
         transform: translate(-50%, -50%) scale(1);
     }
 }
@@ -100,6 +99,7 @@ ul li a:hover {
     background-image: url(Images/pagebg.jpg);
     background-size: cover;
     background-position: center;
+    filter: brightness(60%);
     z-index: -1;
 }
 
@@ -113,49 +113,222 @@ ul li a:hover {
 
 .explorer-name {
     color: rgb(238, 255, 85);
-    text-shadow: 0, 0, 18px, 0 rgba(196,240,255,0.45);
+    text-shadow: 0 0 18px rgba(196, 240, 255, 0.45);
     font-size: 50px;
-    margin-top: 0px;
+    margin-top: 0;
     margin-left: 8px;
     margin-bottom: 5px;
-    font-style: bold;
 }
-.introtext {
+
+.introtext,
+.tagline {
     font-size: 15px;
-    color:white;
+    color: white;
     position: relative;
     font-family: "Michroma", sans-serif;
-    bottom: 0px;
     margin-left: 10px;
-    font-style: bold;
 }
 
 .tagline {
-    font-size: 15px;
-    color:white;
-    position: relative;
-    font-family: "Michroma", sans-serif;
-    bottom: 0px;
-    margin-left: 10px; 
     margin-top: 4px;
-    font-style: bold;
 }
 
-
+.rocket {
+    position: absolute;
+    left: 50%;
+    top: 0%;
+    width: 120px; 
+    height: auto;
+    transform: translate(-50%, -99%); 
+}
 .vertical-line {
     position: absolute;
     height: 100vh;
     width: 2px;
-    left: 46%;
-    bottom: 0px;
+    left: 47%;
     top: 50%;
     background: rgb(238, 255, 85);
-    right: 150px;
+}
+
+.dot01 {
+    position: absolute;
+    left: 50%;
+    top: 0%;
+    width: 0.8rem;
+    height: 0.8rem;
+    background-color: rgb(238, 255, 85);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.dot02 {
+    position: absolute;
+    left: 50%;
+    top: 44.5%;
+    width: 0.8rem;
+    height: 0.8rem;
+    background-color: rgb(238, 255, 85);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+.star01 {
+    width: 0.65em;
+    height: 0.65em;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.star02 {
+    width: 0.65em;
+    height: 0.65em;
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+.experience-section {
+    position: absolute;
+    font-size: 50px;
+    top: 94.5%;
+    left: 50%;
+    transform: translateY(-50%);
+    color: rgb(238, 255, 85);
+    text-shadow: 0 0 18px rgba(196, 240, 255, 0.45);
+    display: flex;
+    align-items: center;
+}
+
+.experience-list {
+    list-style-type: disc;
+    margin-top: 12px;
+    padding-left: 0px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.experience-list li {
+    float: none;
+    margin-bottom: 8px;
+    padding: 0px;
+    margin-left: 40px;
+    line-height: 1.6;
+    color:#f1f1f1;
+}
+
+.borderbox{
+    position: absolute;
+    background-color: rgba(10, 23, 34, 0.6);
+    border-radius: 12px;
+    top: 101%;
+    left: 50%;
+    width: fit-content;
+    padding: 20px;
+    max-width: 700px;
+    z-index: 2;
+    color: #F0F8FF;
 
 }
 
+.job-header {
+    font-size: 16px;
+    color: rgb(63, 178, 255);
+    position: relative;
+    font-family: "Michroma", sans-serif;
+    margin-left: 10px;
+    margin-bottom: 10px;
+}
+
+.job-date {
+  color: #bbbbbb;
+  font-weight: normal;
+  margin-left: 6px; 
+}
+
 @media (max-width: 768px) {
-    .vertical-line {
+    body {
+        min-height: auto;
+        padding-bottom: 60px;
+    }
+
+    .vertical-line,
+    .mouse-circle,
+    .mouse-dot {
         display: none;
+    }
+
+    header {
+        right: 0;
+        left: 0;
+        top: 10px;
+        display: flex;
+        justify-content: center;
+    }
+
+    header ul {
+        margin: 0;
+        padding: 10px 6px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    header ul li {
+        float: none;
+        margin-right: 0;
+    }
+
+    header ul li a {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .explorer {
+        padding-left: 8%;
+        padding-right: 8%;
+    }
+
+    .explorer-name {
+        font-size: 32px;
+    }
+
+    .experience-section {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        padding-left: 8%;
+        padding-right: 8%;
+        font-size: 30px;
+        margin-top: 20px;
+    }
+
+    .borderbox {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 84%;
+        max-width: none;
+        margin: 16px auto 0 auto;
+        padding: 18px 16px;
+    }
+
+    .job-header {
+        font-size: 14px;
+        margin-left: 0;
+        line-height: 1.4;
+    }
+
+    .job-date {
+        display: block;
+        margin-left: 0;
+        margin-top: 4px;
+        font-size: 12px;
+    }
+
+    .experience-list li {
+        margin-left: 20px;
+        font-size: 13px;
     }
 }
