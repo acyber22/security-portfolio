@@ -8,7 +8,7 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    min-height: 2000px;
+    min-height: 3000px;
 }
 
 h1, h2, h3, .michroma-regular {
@@ -116,7 +116,7 @@ header ul li a:hover {
     text-shadow: 0 0 18px rgba(196, 240, 255, 0.45);
     font-size: 50px;
     margin-top: 0;
-    margin-left: 8px;
+    margin-left: 12px;
     margin-bottom: 5px;
 }
 
@@ -143,9 +143,9 @@ header ul li a:hover {
 }
 .vertical-line {
     position: absolute;
-    height: 100vh;
+    height: 250vh;
     width: 2px;
-    left: 47%;
+    left: 49%;
     top: 50%;
     background: rgb(238, 255, 85);
 }
@@ -164,7 +164,7 @@ header ul li a:hover {
 .dot02 {
     position: absolute;
     left: 50%;
-    top: 44.5%;
+    top: 18%;
     width: 0.8rem;
     height: 0.8rem;
     background-color: rgb(238, 255, 85);
@@ -172,12 +172,21 @@ header ul li a:hover {
     transform: translate(-50%, -50%);
 }
 
-
+.dot03 {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 0.8rem;
+    height: 0.8rem;
+    background-color: rgb(238, 255, 85);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
 .star01 {
     width: 0.65em;
     height: 0.65em;
     vertical-align: middle;
-    margin-left: 8px;
+    transform: translateX(-10px);
 }
 
 .star02 {
@@ -187,10 +196,16 @@ header ul li a:hover {
     margin-right: 12px;
 }
 
+.star03 {
+    width: 0.65em;
+    height: 0.65em;
+    vertical-align: middle;
+    margin-left: -4px;
+}
 .experience-section {
     position: absolute;
     font-size: 50px;
-    top: 94.5%;
+    top: 96.5%;
     left: 50%;
     transform: translateY(-50%);
     color: rgb(238, 255, 85);
@@ -216,6 +231,33 @@ header ul li a:hover {
     color:#f1f1f1;
 }
 
+.projects-section {
+    position: absolute;
+    color: rgb(238, 255, 85);
+    text-shadow: 0 0 18px;
+    font-size: 50px;
+    top: 155%;
+    right: 76%;
+    transform: translateY(-50%);
+}
+.project-img {
+    display: block;
+    width: 100%;
+    max-width: 450px; 
+    margin: 16px auto 0 auto;
+    height: auto;  
+    border-radius: 8px;
+    border: 1px solid rgba(63, 178, 255, 0.35);
+}
+
+.project-caption {
+    text-align: center;
+    font-size: 12px;
+    color: #bbbbbb;
+    font-style: italic;
+    margin-top: 10px;
+}
+
 .borderbox{
     position: absolute;
     background-color: rgba(10, 23, 34, 0.6);
@@ -228,6 +270,19 @@ header ul li a:hover {
     z-index: 2;
     color: #F0F8FF;
 
+}
+
+.borderbox02 {
+    position: absolute;
+    background-color: rgba(10, 23, 34, 0.6);
+    border-radius: 12px;
+    top: 162%;
+    left: 0%;
+    width: fit-content;
+    padding: 20px;
+    max-width: 700px;
+    z-index: 2;
+    color: #F0F8FF;
 }
 
 .job-header {
@@ -245,10 +300,56 @@ header ul li a:hover {
   margin-left: 6px; 
 }
 
+.job-header a,
+.project-link {
+    color: rgb(63, 178, 255);
+    text-decoration: none;
+    transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.job-header a:hover,
+.project-link:hover {
+    color: rgb(238, 255, 85);
+    text-shadow: 0 0 10px rgba(238, 255, 85, 0.45);
+}
+
+.footer-box {
+    position: absolute;
+    top: 3000px;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(10, 23, 34, 0.85);
+    border-top: 1px solid rgba(238, 255, 85, 0.35);
+    padding: 24px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #f1f1f1;
+    font-family: "Michroma", sans-serif;
+    font-size: 12px;
+    z-index: 10;
+}
+
+.footer-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+.footer-link a {
+    color: rgb(63, 178, 255); ; 
+    font-family: "Michroma", sans-serif;
+    font-size: 12px;
+}
+
+.footer-link a:hover {
+    color: rgb(238, 255, 85); 
+}
+
 @media (max-width: 768px) {
     body {
         min-height: auto;
-        padding-bottom: 60px;
+        padding-bottom: 0;
     }
 
     .vertical-line,
@@ -285,29 +386,42 @@ header ul li a:hover {
     }
 
     .explorer {
-        padding-left: 8%;
-        padding-right: 8%;
+        height: auto;
+        min-height: 75vh;
+        padding: 130px 8% 40px 8%;
     }
 
     .explorer-name {
         font-size: 32px;
+        margin-left: 0;
     }
 
-    .experience-section {
+    .introtext,
+    .tagline {
+        margin-left: 0;
+    }
+
+    .experience-section,
+    .projects-section {
         position: relative;
         top: auto;
         left: auto;
+        right: auto;
         transform: none;
         padding-left: 8%;
         padding-right: 8%;
         font-size: 30px;
-        margin-top: 20px;
+        margin-top: 36px;
+        display: flex;
+        align-items: center;
     }
 
-    .borderbox {
+    .borderbox,
+    .borderbox02 {
         position: relative;
         top: auto;
         left: auto;
+        right: auto;
         width: 84%;
         max-width: none;
         margin: 16px auto 0 auto;
@@ -330,5 +444,16 @@ header ul li a:hover {
     .experience-list li {
         margin-left: 20px;
         font-size: 13px;
+    }
+
+    .footer-box {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+        margin-top: 60px;
+        padding: 24px 6%;
     }
 }
